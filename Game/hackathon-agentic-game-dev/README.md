@@ -75,28 +75,6 @@ The simpler the concept, the more time you have to focus on the agentic process 
 2. Build your game.
 3. Open a PR to `main` when done.
 
-### Started on a local branch already?
-
-If you've been working in your own repo or on a different branch, here's how to move your work here:
-
-```bash
-# Add this repo as a remote
-git remote add origin https://github.com/Roots-Automation/hackathon-agentic-game-dev.git
-git fetch origin
-
-# Create your submission branch from game-time
-git checkout -b your-name/game-name origin/game-time
-
-# Replay your commits on top of it
-# Replace <first-commit-sha> with the SHA of your first game commit
-git rebase --onto your-name/game-name <first-commit-sha>^ HEAD
-
-# Push
-git push -u origin your-name/game-name
-```
-
-Then open a PR from your branch to `game-time`.
-
 ---
 
 ## Judging Criteria
