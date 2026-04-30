@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaultex Mutual: Office Dungeon Extraction</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: monospace;
+      color: #ccc;
+    }
+    h1 {
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #ffd700;
+      margin-bottom: 8px;
+    }
+    #game-container {
+      position: relative;
+    }
+    canvas {
+      display: block;
+      border: 2px solid #333;
+    }
+    #overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    #overlay.visible {
+      display: flex;
+    }
+    #overlay-message {
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      max-width: 440px;
+      line-height: 1.4;
+    }
+    #overlay-message.win  { color: #ffd700; }
+    #overlay-message.lose { color: #e74c3c; }
+    #retry-btn {
+      background: #333;
+      color: #fff;
+      border: 2px solid #666;
+      padding: 10px 28px;
+      font-family: monospace;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+    }
+    #retry-btn:hover { background: #444; }
+    #instructions {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #555;
+      text-align: center;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vaultex Mutual &mdash; Floor 4 &mdash; After Hours</h1>
+  <div id="game-container">
+    <canvas id="game-canvas" width="960" height="640"></canvas>
+    <div id="overlay">
+      <div id="overlay-message"></div>
+      <button id="retry-btn">TRY AGAIN</button>
+    </div>
+  </div>
+  <div id="instructions">
+    WASD / Arrows: move &nbsp;|&nbsp; Space: use equipped item &nbsp;|&nbsp; Walk onto the gold EXIT tile (top-right corner) to escape
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
